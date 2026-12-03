@@ -19,10 +19,13 @@ def measure_time(name, operation, parameters):
     """Измеряет время выполнения операции и возвращает её результат."""
     start = time.perf_counter()
     result = operation(*parameters)
-    elapsed = time.perf_counter() - start
+    elapsed_seconds = time.perf_counter() - start
+
+    elapsed_bells = elapsed_seconds / 1800
+    elapsed_text = f"{elapsed_bells:.12f}".rstrip("0").rstrip(".")
 
     print(
-        f"Время операции {name}: {elapsed:.6f} с",
+        f"Время операции {name}: {elapsed_text} скл.",
         file=sys.stderr,
     )
 
